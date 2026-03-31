@@ -1,4 +1,4 @@
-"use strict";
+'use strict';
 
 class Arm {
   constructor(x, y, num, len) {
@@ -6,8 +6,8 @@ class Arm {
     this.num = num;
     this.x = new Float32Array(num);
     this.y = new Float32Array(num);
-    this.sx = ((resolutionX / 2) - x) / 600;
-    this.sy = ((resolutionY / 2) - y) / 600;
+    this.sx = (resolutionX / 2 - x) / 600;
+    this.sy = (resolutionY / 2 - y) / 600;
 
     for (let i = 0; i < num; i++) {
       this.x[i] = x;
@@ -39,13 +39,13 @@ class Arm {
     }
 
     ctx.beginPath();
-    ctx.globalCompositeOperation = "screen";
+    ctx.globalCompositeOperation = 'screen';
     ctx.moveTo(this.x[0], this.y[0]);
 
     i = 0;
     while (++i < this.num) ctx.lineTo(this.x[i], this.y[i]);
 
-    ctx.strokeStyle = "#654";
+    ctx.strokeStyle = '#654';
     ctx.stroke();
   }
 }
@@ -58,8 +58,8 @@ const run = () => {
   }
 };
 
-const canvas = document.createElement("canvas");
-const ctx = canvas.getContext("2d");
+const canvas = document.createElement('canvas');
+const ctx = canvas.getContext('2d');
 document.body.appendChild(canvas);
 
 const resolutionX = (canvas.width = canvas.offsetWidth);
@@ -84,8 +84,8 @@ const pointer = {
   }
 };
 
-window.addEventListener("mousemove", pointer.move.bind(pointer), false);
-canvas.addEventListener("touchmove", pointer.move.bind(pointer), false);
+window.addEventListener('mousemove', pointer.move.bind(pointer), false);
+canvas.addEventListener('touchmove', pointer.move.bind(pointer), false);
 
 const arms = [];
 const r = Math.min(resolutionX, resolutionY) / 2.5;
