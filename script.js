@@ -1,5 +1,3 @@
-'use strict';
-
 class Arm {
   constructor(x, y, num, len) {
     this.length = len;
